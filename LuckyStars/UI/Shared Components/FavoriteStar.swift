@@ -19,7 +19,7 @@ struct FavoriteStar: View {
             .fill(isFilled ? Color.starYellow : Color.clear)
             .overlay {
                 StarShape()
-                    .stroke(Color.charcoal, style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
+                    .stroke(Color.ink, style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
             }
             .frame(width: size, height: size)
             .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isFilled)

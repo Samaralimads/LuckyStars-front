@@ -45,7 +45,7 @@ struct SettingsRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.luckyBodyStrong)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
 
                 if let subtitle {
                     Text(subtitle)

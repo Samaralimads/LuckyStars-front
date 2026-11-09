@@ -30,11 +30,11 @@ struct NextDateCard: View {
                 VStack(spacing: 0) {
                     Text("\(days)")
                         .font(.luckyHeroTitle)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                     Text("DAYS TO GO")
                         .font(.luckyCaptionStrong)
                         .foregroundStyle(Color.inkSecondary)
-                }
+                }.padding(.top, 5)
             }
 
             HStack(spacing: Spacing.m) {
@@ -42,7 +42,7 @@ struct NextDateCard: View {
                 Label(date.formatted(.dateTime.hour().minute()), systemImage: "clock")
             }
             .font(.luckySubheadline)
-            .foregroundStyle(Color.charcoal)
+            .foregroundStyle(Color.ink)
 
             HStack(spacing: Spacing.s) {
                 Button("Add to calendar", action: onAddToCalendar)

@@ -15,7 +15,7 @@ struct CodeDigitBox: View {
     var body: some View {
         Text(digit)
             .font(.luckyHeadline)
-            .foregroundStyle(Color.charcoal)
+            .foregroundStyle(Color.ink)
             .frame(width: width, height: 56)
             .background(
                 RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)

@@ -57,7 +57,7 @@ private extension ActivityCard {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text(activity.title)
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .lineLimit(2, reservesSpace: reservesSpace)
                 .multilineTextAlignment(.leading)
 

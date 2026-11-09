@@ -13,7 +13,7 @@ import SwiftUI
 struct LuckyOutlineModifier<S: InsettableShape>: ViewModifier {
     let shape: S
     var fill: Color = .cardFill
-    var stroke: Color = .charcoal
+    var stroke: Color = .outline
     var lineWidth: CGFloat = Outline.thick
     /// nil scales the shadow with the shape's size; 0 means no shadow.
     var shadowOffset: CGFloat? = nil
@@ -24,7 +24,7 @@ struct LuckyOutlineModifier<S: InsettableShape>: ViewModifier {
                 let offset = shadowOffset ?? Outline.shadow(for: geo.size)
                 ZStack {
                     if offset > 0 {
-                        shape.fill(Color.charcoal).offset(x: offset, y: offset)
+                        shape.fill(Color.outline).offset(x: offset, y: offset)
                     }
                     shape.fill(fill)
                     shape.strokeBorder(stroke, lineWidth: lineWidth)
@@ -39,7 +39,7 @@ extension View {
     func luckyOutline<S: InsettableShape>(
         _ shape: S,
         fill: Color = .cardFill,
-        stroke: Color = .charcoal,
+        stroke: Color = .outline,
         lineWidth: CGFloat = Outline.thick,
         shadowOffset: CGFloat? = nil
     ) -> some View {

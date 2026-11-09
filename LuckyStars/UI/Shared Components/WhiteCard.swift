@@ -37,7 +37,7 @@ struct WhiteCard<Content: View>: View {
 
                 Text(description)
                     .font(.luckyBody)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .padding(.horizontal, Spacing.s)
 
             }

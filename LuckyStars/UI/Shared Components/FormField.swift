@@ -17,7 +17,7 @@ struct FormField<Content: View>: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.luckyBodySemibold)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
 
             content
                 .padding(.horizontal, 18)
@@ -39,7 +39,7 @@ struct PickerFieldLabel<Picker: View>: View {
         HStack {
             Text(text)
                 .font(.luckyBody)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
             Spacer()
             Image(systemName: icon)
                 .foregroundStyle(Color.inkSecondary)

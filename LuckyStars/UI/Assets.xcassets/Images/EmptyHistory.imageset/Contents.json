@@ -3,6 +3,16 @@
     {
       "filename" : "EmptyHistory.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "History.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

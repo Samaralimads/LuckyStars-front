@@ -19,7 +19,7 @@ struct SentProposalCard: View {
 
                 Text(title)
                     .font(.luckyHeadline)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
 
                 DateAndTimePills(date: date, includesWeekday: false)

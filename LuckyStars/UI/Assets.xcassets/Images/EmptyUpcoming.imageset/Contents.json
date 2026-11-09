@@ -3,6 +3,16 @@
     {
       "filename" : "EmptyUpcoming.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "Upcoming.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

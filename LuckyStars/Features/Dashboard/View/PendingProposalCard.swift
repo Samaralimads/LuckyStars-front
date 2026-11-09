@@ -24,7 +24,7 @@ struct PendingProposalCard: View {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 Text(title)
                     .font(.luckyHeadline)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
 
                 DateAndTimePills(date: date, includesWeekday: false)

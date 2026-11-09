@@ -25,7 +25,7 @@ struct InviteBannerCard: View {
             VStack(spacing: Spacing.m) {
                 Text("Share this code with your partner so they can join:")
                     .font(.luckyBody)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, Spacing.m)
 

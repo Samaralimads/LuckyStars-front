@@ -56,13 +56,13 @@ struct LuckyPrimaryButtonStyle: ButtonStyle {
     @Environment(\.luckyIsLoading) private var isLoading
 
     func makeBody(configuration: Configuration) -> some View {
-        LuckyButtonLabel(label: configuration.label, spinnerColor: .cardFill)
+        LuckyButtonLabel(label: configuration.label, spinnerColor: .onButton)
             .font(compact ? .luckyLabel : .luckyButton)
-            .foregroundStyle(Color.cardFill)
+            .foregroundStyle(Color.onButton)
             .padding(.horizontal, compact ? 20 : 0)
             .frame(maxWidth: compact ? nil : .infinity)
             .frame(height: compact ? 40 : 48)
-            .background(Capsule().fill(Color.charcoal))
+            .background(Capsule().fill(Color.buttonFill))
             .opacity(isEnabled || isLoading ? (configuration.isPressed ? 0.85 : 1) : 0.7)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
@@ -76,14 +76,14 @@ struct LuckySecondaryButtonStyle: ButtonStyle {
     @Environment(\.luckyIsLoading) private var isLoading
 
     func makeBody(configuration: Configuration) -> some View {
-        LuckyButtonLabel(label: configuration.label, spinnerColor: .charcoal)
+        LuckyButtonLabel(label: configuration.label, spinnerColor: .ink)
             .font(compact ? .luckyLabel : .luckyButton)
-            .foregroundStyle(Color.charcoal)
+            .foregroundStyle(Color.ink)
             .padding(.horizontal, compact ? 20 : 0)
             .frame(maxWidth: compact ? nil : .infinity)
             .frame(height: compact ? 40 : 48)
             .background(Capsule().fill(Color.cardFill))
-            .overlay(Capsule().strokeBorder(Color.charcoal, lineWidth: Outline.thick))
+            .overlay(Capsule().strokeBorder(Color.outline, lineWidth: Outline.thick))
             .opacity(isEnabled || isLoading ? (configuration.isPressed ? 0.85 : 1) : 0.6)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
@@ -102,7 +102,7 @@ struct LuckyDestructiveButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity)
             .frame(height: 52)
             .background(Capsule().fill(Color.cardFill))
-            .overlay(Capsule().strokeBorder(Color.charcoal, lineWidth: 1.5))
+            .overlay(Capsule().strokeBorder(Color.outline, lineWidth: 1.5))
             .opacity(isEnabled || isLoading ? (configuration.isPressed ? 0.85 : 1) : 0.6)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)

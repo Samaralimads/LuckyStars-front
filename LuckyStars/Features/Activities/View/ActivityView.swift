@@ -17,7 +17,7 @@ struct ActivityView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     Text("Discover")
                         .font(.luckyScreenTitle)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                         .padding(.leading, Spacing.xs)
 
                     searchBar
@@ -45,7 +45,7 @@ private extension ActivityView {
                 TextField("", text: $viewModel.searchText, prompt: Text("Search an activity").foregroundStyle(Color.placeholderGrey))
                     .textFieldStyle(.plain)
                     .font(.luckyBody)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .onSubmit {
                         Task { await viewModel.applyFilters() }
                     }
@@ -62,7 +62,7 @@ private extension ActivityView {
 
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
             }
             .padding(.horizontal, 20)
             .frame(height: 52)
@@ -74,18 +74,18 @@ private extension ActivityView {
                 ZStack(alignment: .topTrailing) {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 19, weight: .bold))
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                         .frame(width: 52, height: 52)
                         .luckyOutline(Circle())
 
                     if viewModel.filterState.totalSelected > 0 {
                         Text("\(viewModel.filterState.totalSelected)")
                             .font(.luckyCaptionStrong)
-                            .foregroundStyle(Color.cardFill)
+                            .foregroundStyle(Color.onAccent)
                             .frame(width: 22, height: 22)
                             .background(Color.luckyBlue)
                             .clipShape(Circle())
-                            .overlay(Circle().strokeBorder(Color.charcoal, lineWidth: 1.5))
+                            .overlay(Circle().strokeBorder(Color.outline, lineWidth: 1.5))
                             .offset(x: 4, y: -4)
                     }
                 }
@@ -137,14 +137,15 @@ private extension ActivityView {
                     .frame(width: 76, height: 72)
                     .luckyOutline(
                         RoundedRectangle(cornerRadius: Radius.tile, style: .continuous),
-                        stroke: isSelected ? Color.charcoal : Color.inkSecondary,
+                        // The selected category stands out: a thick border in the highlight colour (warm yellow in dark mode).
+                        stroke: isSelected ? Color.highlight : Color.inkSecondary,
                         lineWidth: isSelected ? 3 : Outline.thick,
                         shadowOffset: isSelected ? nil : 0
                     )
 
                 Text(title)
                     .font(isSelected ? .luckySubheadlineStrong : .luckySubheadline)
-                    .foregroundStyle(isSelected ? Color.charcoal : Color.inkSecondary)
+                    .foregroundStyle(isSelected ? Color.ink : Color.inkSecondary)
             }
         }
         .buttonStyle(.plain)

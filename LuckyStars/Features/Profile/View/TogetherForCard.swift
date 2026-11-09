@@ -26,7 +26,7 @@ struct TogetherForCard: View {
 
                     Text("Together for")
                         .font(.luckyHeadline)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                 }
 
                 Spacer()
@@ -66,13 +66,13 @@ struct TimeUnitView: View {
                 .foregroundStyle(Color.luckyBlue)
             Text(label.uppercased())
                 .font(.luckyCaptionStrong)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
         .overlay(
             RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                .strokeBorder(Color.charcoal, lineWidth: Outline.thick)
+                .strokeBorder(Color.outline, lineWidth: Outline.thick)
         )
     }
 }

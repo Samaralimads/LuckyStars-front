@@ -22,6 +22,9 @@ class DashboardViewModel {
     var showCalendarError = false
     var calendarMessage: String? = nil
     var showCalendarMessage = false
+    /// Something arrived since the notifications list was last opened: shows a dot on the bell.
+    var hasNewNotifications = false
+    private var allPlanned: [PlannedActivity] = []
 
     // MARK: - Load
     func load() async {
@@ -70,6 +73,12 @@ class DashboardViewModel {
 
             // Without the user we can't tell incoming proposals from our own,
             // so show neither (instead of offering Accept on our own proposals).
+            allPlanned = all
+            refreshNotificationBadge()
+
+            // New or changed dates mean new or changed reminders (asks for permission the first time).
+            Task { await ReminderScheduler.refresh(askIfNeeded: true) }
+
             if let userId = user?.id {
                 pendingProposals = all
                     .filter { $0.isPending && $0.plannedByUserId != userId }
@@ -87,6 +96,11 @@ class DashboardViewModel {
             print("Dashboard activities error: \(error)")
             errorMessage = "Could not load your dates. Please try again."
         }
+    }
+
+    /// Recomputes the dot on the bell from the dates already loaded (no request). Call it after the list was opened.
+    func refreshNotificationBadge() {
+        hasNewNotifications = NotificationsFeedViewModel.hasNewItems(userId: user?.id, planned: allPlanned)
     }
 
     // MARK: - Accept

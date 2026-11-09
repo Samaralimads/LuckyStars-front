@@ -37,7 +37,7 @@ struct WelcomeView: View {
                     Text("Welcome to")
                         .font(.luckyHandwritten)
                         .kerning(2)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
 
                     Text("Lucky Stars")
                         .font(.luckyHeroTitle)
@@ -103,12 +103,12 @@ struct WelcomeView: View {
                 .accessibilityHidden(true)
 
             Rectangle()
-                .fill(Color.charcoal)
+                .fill(Color.outline)
                 .frame(height: 1)
 
             Text(slide.title)
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, Spacing.l)
@@ -124,7 +124,7 @@ struct WelcomeView: View {
         HStack(spacing: 6) {
             ForEach(slides.indices, id: \.self) { index in
                 Capsule()
-                    .fill(index == currentSlide ? Color.charcoal : Color.charcoal.opacity(0.3))
+                    .fill(index == currentSlide ? Color.ink : Color.ink.opacity(0.3))
                     .frame(width: index == currentSlide ? 24 : 8, height: 8)
             }
         }

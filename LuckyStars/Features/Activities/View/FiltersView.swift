@@ -123,7 +123,7 @@ struct FilterSection: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(title)
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
 
             FlowLayout(spacing: 10, lineSpacing: 12) {
                 FilterChip(title: "ANY", isSelected: selected == nil) { onTap(nil) }
@@ -146,7 +146,7 @@ private struct FilterChip: View {
         Button(action: action) {
             Text(title)
                 .font(.luckyCaptionStrong)
-                .foregroundStyle(isSelected ? Color.cardFill : Color.charcoal)
+                .foregroundStyle(isSelected ? Color.onAccent : Color.ink)
                 .padding(.horizontal, 16)
                 .frame(height: 40)
                 .luckyOutline(

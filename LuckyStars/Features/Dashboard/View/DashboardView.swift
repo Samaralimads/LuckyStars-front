@@ -99,6 +99,10 @@ struct DashboardView: View {
         .navigationDestination(isPresented: $showNotifications) {
             NotificationsFeedView()
         }
+        // Coming back from the list: what was new is now seen, so the dot goes away.
+        .onChange(of: showNotifications) { _, isShown in
+            if !isShown { viewModel.refreshNotificationBadge() }
+        }
         .navigationDestination(isPresented: $navigateToDetail) {
             if let activity = detailActivity {
                 ActivityDetailView(activity: activity)
@@ -168,13 +172,26 @@ private extension DashboardView {
                     .kerning(1)
                 Text(viewModel.firstName)
                     .font(.luckyTitle)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
             }
 
             Spacer()
 
-            // TODO: fill NotificationsFeedView with a real feed (partner responses, upcoming activities, special dates) — not NotificationView, that's just preference toggles
-            LuckyCircleButton(systemName: "bell", label: "Notifications") { showNotifications = true }
+            LuckyCircleButton(
+                systemName: "bell",
+                label: viewModel.hasNewNotifications ? "Notifications, new" : "Notifications"
+            ) { showNotifications = true }
+                .overlay(alignment: .topTrailing) {
+                    // A new proposal or reply is waiting. Cleared when the list is opened.
+                    if viewModel.hasNewNotifications {
+                        Circle()
+                            .fill(Color.luckyBlue)
+                            .frame(width: 14, height: 14)
+                            .overlay(Circle().strokeBorder(Color.cardFill, lineWidth: 2))
+                            .offset(x: 2, y: -2)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .padding(.trailing, Outline.shadowMin)
         }
     }
@@ -220,7 +237,7 @@ private extension DashboardView {
                             .kerning(1)
                         Text("Sarah")
                             .font(.luckyTitle)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
                     }
 
                     InviteBannerCard(code: "482916", onDismiss: {})

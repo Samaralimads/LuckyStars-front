@@ -171,6 +171,7 @@ class ProfileViewModel {
                 reminderDaysBefore: reminderDaysBefore
             )
             importantDates.append(importantDate(from: response))
+            Task { await ReminderScheduler.refresh(askIfNeeded: true) }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -188,6 +189,7 @@ class ProfileViewModel {
             )
             if let index = importantDates.firstIndex(where: { $0.id == importantDate.id }) {
                 importantDates[index] = self.importantDate(from: response)
+                Task { await ReminderScheduler.refresh(askIfNeeded: true) }
             }
         } catch {
             errorMessage = error.localizedDescription
@@ -199,6 +201,7 @@ class ProfileViewModel {
         do {
             try await ProfileService.deleteImportantDate(id: importantDate.id)
             importantDates.removeAll { $0.id == importantDate.id }
+            Task { await ReminderScheduler.refresh() }
         } catch {
             errorMessage = error.localizedDescription
         }

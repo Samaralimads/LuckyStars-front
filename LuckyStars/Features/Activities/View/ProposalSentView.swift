@@ -21,7 +21,7 @@ struct ProposalSentView: View {
                     Text("Your proposal is")
                         .font(.luckyHandwritten)
                         .kerning(2)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
 
                     Text("on its way")
                         .font(.luckyHeroTitle)
@@ -40,7 +40,7 @@ struct ProposalSentView: View {
 
                 Text("We've let \(partnerName) know. Once they reply, you'll see it on your dashboard.")
                     .font(.luckyHandwritten)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center)
 
                 VStack(spacing: Spacing.m) {

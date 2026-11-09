@@ -14,7 +14,7 @@ struct UpcomingDateCard: View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text(planned.activityTitle)
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.leading)
 
             if let date = planned.parsedDate {

@@ -31,7 +31,7 @@ struct ProfileView: View {
                         } label: {
                             Image(systemName: "gearshape")
                                 .font(.system(size: 22, weight: .medium))
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                                 .frame(width: 48, height: 48)
                                 .luckyOutline(Circle())
                                 .padding(.trailing, Outline.shadowMin)
@@ -58,7 +58,7 @@ struct ProfileView: View {
 
                         Text(viewModel.displayName)
                             .font(.luckyTitle)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
                     }
 
                     TogetherForCard(anniversary: anniversary) {
@@ -100,6 +100,7 @@ struct ProfileView: View {
         }
         .onChange(of: anniversaryReminder) { _, newValue in
             AnniversaryReminderStore.save(newValue)
+            Task { await ReminderScheduler.refresh(askIfNeeded: true) }
         }
         .navigationDestination(isPresented: $showSettings) {
             SettingsView()

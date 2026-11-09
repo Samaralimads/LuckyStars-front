@@ -3,6 +3,16 @@
     {
       "filename" : "EmptyNotifications.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "empty-notifications-dark (1)-Photoroom.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

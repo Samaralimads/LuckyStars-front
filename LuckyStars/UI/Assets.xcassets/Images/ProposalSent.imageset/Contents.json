@@ -3,6 +3,16 @@
     {
       "filename" : "status-invitation-sent-v2-Photoroom.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "Gemini_Generated_Image_pfvatopfvatopfva-Photoroom.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

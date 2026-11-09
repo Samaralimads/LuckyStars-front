@@ -22,12 +22,12 @@ struct LuckyCardModifier: ViewModifier {
                     let offset = shadowOffset ?? Outline.shadow(for: geo.size)
                     ZStack {
                         RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .fill(Color.charcoal)
+                            .fill(Color.outline)
                             .offset(x: offset, y: offset)
                         RoundedRectangle(cornerRadius: radius, style: .continuous)
                             .fill(Color.cardFill)
                         RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .strokeBorder(Color.charcoal, lineWidth: Outline.thick)
+                            .strokeBorder(Color.outline, lineWidth: Outline.thick)
                     }
                     .frame(width: geo.size.width, height: geo.size.height)
                 }

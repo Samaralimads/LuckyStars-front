@@ -3,6 +3,16 @@
     {
       "filename" : "OnboardingPair.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "feature-pair-accounts-dark-Photoroom.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

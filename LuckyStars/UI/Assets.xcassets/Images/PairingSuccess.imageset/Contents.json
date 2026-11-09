@@ -3,6 +3,16 @@
     {
       "filename" : "PairingSuccess.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "Group 6940.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

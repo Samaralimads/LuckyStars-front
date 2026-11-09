@@ -63,6 +63,8 @@ class AppState {
         ProfileImageStore.clear()
         PartnerImageStore.clear()
         AnniversaryReminderStore.clear()
+        ReminderScheduler.cancelAll()
+        NotificationPreferences.clear()
         CalendarEventStore.clear()
         UserDefaults.standard.removeObject(forKey: "inviteBannerDismissed")
         isAuthenticated = false

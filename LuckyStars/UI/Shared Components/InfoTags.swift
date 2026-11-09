@@ -46,7 +46,7 @@ struct InfoTag: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(color)
-        .foregroundStyle(Color.cardFill)
+        .foregroundStyle(Color.onAccent)
         .clipShape(Capsule())
     }
 }

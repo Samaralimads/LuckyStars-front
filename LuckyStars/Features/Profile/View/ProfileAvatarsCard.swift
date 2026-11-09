@@ -38,8 +38,8 @@ struct ProfileAvatarsCard: View {
                             }
                         }
                     )
-                    .overlay(Circle().strokeBorder(Color.charcoal, lineWidth: Outline.thick))
-                    .background(Circle().fill(Color.charcoal).offset(x: Outline.shadowMin, y: Outline.shadowMin))
+                    .overlay(Circle().strokeBorder(Color.outline, lineWidth: Outline.thick))
+                    .background(Circle().fill(Color.outline).offset(x: Outline.shadowMin, y: Outline.shadowMin))
                     .zIndex(0)
 
                 // Second avatar (partner or add button)
@@ -57,20 +57,20 @@ struct ProfileAvatarsCard: View {
                             } else if let initial = partner2Initial {
                                 Text(initial)
                                     .font(.luckyTitle)
-                                    .foregroundStyle(Color.charcoal)
+                                    .foregroundStyle(Color.ink)
                             } else {
                                 Button {
                                     onAddPartnerClick()
                                 } label: {
                                     Image(systemName: "person.badge.plus.fill")
                                         .font(.system(size: 30))
-                                        .foregroundStyle(Color.charcoal)
+                                        .foregroundStyle(Color.ink)
                                 }
                             }
                         }
                     )
-                    .overlay(Circle().strokeBorder(Color.charcoal, lineWidth: Outline.thick))
-                    .background(Circle().fill(Color.charcoal).offset(x: Outline.shadowMin, y: Outline.shadowMin))
+                    .overlay(Circle().strokeBorder(Color.outline, lineWidth: Outline.thick))
+                    .background(Circle().fill(Color.outline).offset(x: Outline.shadowMin, y: Outline.shadowMin))
                     .zIndex(1)
             }
             .overlay(alignment: .bottomLeading) {
@@ -79,7 +79,7 @@ struct ProfileAvatarsCard: View {
                     onCameraClick()
                 } label: {
                     Image(systemName: "camera.fill")
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                         .font(.system(size: 14))
                         .frame(width: 32, height: 32)
                         .luckyOutline(Circle(), shadowOffset: 0)

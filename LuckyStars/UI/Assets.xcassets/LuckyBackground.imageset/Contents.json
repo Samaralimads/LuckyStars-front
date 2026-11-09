@@ -3,6 +3,16 @@
     {
       "filename" : "LuckyBackground.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "Background.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

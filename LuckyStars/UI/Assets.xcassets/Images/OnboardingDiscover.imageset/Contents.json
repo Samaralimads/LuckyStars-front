@@ -3,6 +3,16 @@
     {
       "filename" : "OnboardingDiscover.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "feature-browse-moods-dark-Photoroom.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

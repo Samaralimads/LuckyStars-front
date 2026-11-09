@@ -22,7 +22,7 @@ struct AboutYouView: View {
                         HStack {
                             Text("Name")
                                 .font(.luckyBodyStrong)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                             Spacer()
                             TextField("", text: $name, prompt: Text("Enter your name").foregroundStyle(Color.placeholderGrey))
                                 .multilineTextAlignment(.trailing)
@@ -35,7 +35,7 @@ struct AboutYouView: View {
                         HStack {
                             Text("Email")
                                 .font(.luckyBodyStrong)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                             Spacer()
                             TextField("", text: $email, prompt: Text("Enter your email").foregroundStyle(Color.placeholderGrey))
                                 .multilineTextAlignment(.trailing)

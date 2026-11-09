@@ -18,7 +18,7 @@ struct OrDivider: View {
 
             Text("or")
                 .font(.luckyButton)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
 
             Rectangle()
                 .fill(Color.rowDivider)

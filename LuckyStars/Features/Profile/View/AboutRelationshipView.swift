@@ -56,7 +56,7 @@ struct PartnerView: View {
                     HStack {
                         Text("Partner")
                             .font(.luckyBodyStrong)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
 
                         Spacer()
 
@@ -71,7 +71,7 @@ struct PartnerView: View {
                     HStack {
                         Text("Together Since")
                             .font(.luckyBodyStrong)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
 
                         Spacer()
 

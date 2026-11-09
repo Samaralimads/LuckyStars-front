@@ -40,7 +40,7 @@ struct RescheduleSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(proposal.activityTitle)
                                 .font(.luckyHeadline)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
 
                             if let originalDate = proposal.parsedDate {
                                 Text("\(partnerName) suggested \(originalDate.formatted(.dateTime.month(.abbreviated).day())) · \(originalDate.formatted(.dateTime.hour().minute()))")
@@ -70,11 +70,11 @@ struct RescheduleSheet: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Note")
                                 .font(.luckyBodySemibold)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
 
                             TextField("Add a note for \(partnerName) (optional)", text: $note, axis: .vertical)
                                 .font(.luckyBody)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                                 .lineLimit(3...)
                                 .padding(18)
                                 .background(

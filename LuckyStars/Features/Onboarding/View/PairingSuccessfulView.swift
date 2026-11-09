@@ -21,7 +21,7 @@ struct PairingSuccessfulView: View {
                     Text("You've found your")
                         .font(.luckyHandwritten)
                         .kerning(2)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
 
                     Text("Lucky Star")
                         .font(.luckyHeroTitle)
@@ -41,7 +41,7 @@ struct PairingSuccessfulView: View {
 
                 Text("You are now paired!")
                     .font(.luckyHandwritten)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center)
 
                 Button("Go to dashboard") {

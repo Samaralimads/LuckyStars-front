@@ -40,6 +40,10 @@ struct SettingsView: View {
                     }
 
                     LuckyGroup {
+                        AppearanceRow()
+                    }
+
+                    LuckyGroup {
                         Button(action: contactSupport) {
                             SettingsRow(title: "Help & Support", subtitle: "Questions? Write to us")
                         }
@@ -111,6 +115,35 @@ struct SettingsView: View {
             // No Mail account set up (for example on the simulator): show the address instead.
             if !accepted { showNoMailAlert = true }
         }
+    }
+}
+
+/// Light / Dark / System. Saved on the phone and applied by LuckyStarsApp.
+private struct AppearanceRow: View {
+    @AppStorage(AppearanceMode.storageKey) private var appearance = AppearanceMode.system
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Appearance")
+                    .font(.luckyBodyStrong)
+                    .foregroundStyle(Color.ink)
+
+                Text("System follows your phone's setting")
+                    .font(.luckySubheadline)
+                    .foregroundStyle(Color.inkSecondary)
+            }
+
+            Picker("Appearance", selection: $appearance) {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 16)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

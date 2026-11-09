@@ -30,11 +30,11 @@ struct AppleAuthSection: View {
             .frame(height: 48)
             .clipShape(Capsule())
             // Same outline as the other outlined buttons. (The system's own outline got cut at the corners.)
-            .overlay(Capsule().strokeBorder(Color.charcoal, lineWidth: Outline.thick))
+            .overlay(Capsule().strokeBorder(Color.outline, lineWidth: Outline.thick))
             .overlay {
                 if viewModel.isLoading {
                     Capsule().fill(Color.cardFill)
-                    ProgressView().tint(Color.charcoal)
+                    ProgressView().tint(Color.ink)
                 }
             }
             .disabled(viewModel.isLoading)

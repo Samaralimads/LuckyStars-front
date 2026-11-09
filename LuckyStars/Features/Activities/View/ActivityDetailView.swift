@@ -33,12 +33,12 @@ struct ActivityDetailView: View {
                         VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text(activity.categoryName)
                                 .font(.luckyBody)
-                                .foregroundStyle(Color.charcoal.opacity(0.7))
+                                .foregroundStyle(Color.ink.opacity(0.7))
                                 .kerning(1)
 
                             Text(activity.title)
                                 .font(.luckyTitle)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
 
@@ -58,7 +58,7 @@ struct ActivityDetailView: View {
 
                         Text(activity.description)
                             .font(.luckyBody)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
                             .padding(.vertical, 14)
 
                         Rectangle().fill(Color.rowDivider).frame(height: 1)
@@ -66,7 +66,7 @@ struct ActivityDetailView: View {
                         HStack {
                             Text("Pick a date")
                                 .font(.luckyLabel)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                             Spacer()
                             DatePicker("", selection: $selectedDate, in: Date.now..., displayedComponents: .date)
                                 .labelsHidden()
@@ -78,7 +78,7 @@ struct ActivityDetailView: View {
                         HStack {
                             Text("Pick a time")
                                 .font(.luckyLabel)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                             Spacer()
                             DatePicker("", selection: $selectedTime, displayedComponents: .hourAndMinute)
                                 .labelsHidden()

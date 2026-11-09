@@ -19,7 +19,7 @@ struct EmptyNextDateCard: View {
 
             Text("No date on the calendar yet. Let's change that.")
                 .font(.luckyBody)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.leading)
 
             Button("Find an activity →") { switchTab(.discover) }

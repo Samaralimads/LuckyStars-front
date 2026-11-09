@@ -27,7 +27,7 @@ struct MyDatesView: View {
 
                         Text("My Dates")
                             .font(.luckyScreenTitle)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
                             .padding(.leading, Spacing.xs)
                       
 
@@ -148,7 +148,7 @@ struct MyDatesView: View {
                     .font(.luckyCaptionStrong)
                     .lineLimit(1)
             }
-            .foregroundStyle(isSelected ? Color.cardFill : Color.charcoal)
+            .foregroundStyle(isSelected ? Color.onAccent : Color.ink)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
             .background {
@@ -170,7 +170,7 @@ struct MyDatesView: View {
                 .accessibilityHidden(true)
             Text(emptyTitle)
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
             Text(emptySubtitle)
                 .font(.luckySubheadline)
                 .foregroundStyle(Color.inkSecondary)

@@ -26,7 +26,7 @@ struct ImportantDatesCard: View {
 
                     Text("Important Dates")
                         .font(.luckyHeadline)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                 }
 
                 Spacer()
@@ -132,7 +132,7 @@ struct DateRowView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.luckyHeadline)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .lineLimit(1)
 
                 // The badge already shows day and month, so a yearly date only says "Every year".
@@ -255,7 +255,7 @@ private struct ImportantDateForm: View {
                         field("Title") {
                             TextField("Title", text: $label)
                                 .font(.luckyBody)
-                                .foregroundStyle(Color.charcoal)
+                                .foregroundStyle(Color.ink)
                         }
 
                         field("Date") {
@@ -274,7 +274,7 @@ private struct ImportantDateForm: View {
                                 Checkbox(isOn: repeatsYearly)
                                 Text("Repeat every year")
                                     .font(.luckyBody)
-                                    .foregroundStyle(Color.charcoal)
+                                    .foregroundStyle(Color.ink)
                             }
                         }
                         .buttonStyle(.plain)
@@ -289,7 +289,7 @@ private struct ImportantDateForm: View {
                                 HStack {
                                     Text(reminder.rawValue)
                                         .font(.luckyBody)
-                                        .foregroundStyle(Color.charcoal)
+                                        .foregroundStyle(Color.ink)
                                     Spacer()
                                     Image(systemName: "chevron.down")
                                         .font(.luckyCaptionStrong)
@@ -357,7 +357,7 @@ private struct AnniversaryReminderSheet: View {
                             HStack {
                                 Text(reminder.rawValue)
                                     .font(.luckyBody)
-                                    .foregroundStyle(Color.charcoal)
+                                    .foregroundStyle(Color.ink)
                                 Spacer()
                                 Image(systemName: "chevron.down")
                                     .font(.luckyCaptionStrong)
@@ -401,7 +401,7 @@ private struct Checkbox: View {
                 if isOn {
                     Image(systemName: "checkmark")
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(Color.cardFill)
+                        .foregroundStyle(Color.onAccent)
                 }
             }
     }

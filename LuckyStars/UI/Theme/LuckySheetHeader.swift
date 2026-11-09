@@ -17,7 +17,7 @@ struct LuckySheetHeader: View {
         ZStack {
             Text(title)
                 .font(.luckyScreenTitle)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
 
             HStack {
                 Spacer()

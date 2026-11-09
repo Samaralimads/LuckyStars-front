@@ -10,9 +10,11 @@ import SwiftUI
 @main
 struct LuckyStarsApp: App {
     @State private var appState = AppState()
+    @AppStorage(AppearanceMode.storageKey) private var appearance = AppearanceMode.system
 
     var body: some Scene {
         WindowGroup {
+            Group {
             if !appState.isAuthenticated {
                 NavigationStack {
                     WelcomeView()
@@ -29,6 +31,9 @@ struct LuckyStarsApp: App {
                 }
                 .environment(appState)
             }
+            }
+            // nil follows the phone; Light / Dark come from the Appearance row in Settings.
+            .preferredColorScheme(appearance.colorScheme)
         }
     }
 }

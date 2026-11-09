@@ -35,13 +35,13 @@ struct LuckyCircleButton: View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .frame(width: 44, height: 44)
                 .background {
                     ZStack {
-                        Circle().fill(Color.charcoal).offset(x: Outline.shadowMin, y: Outline.shadowMin)
+                        Circle().fill(Color.outline).offset(x: Outline.shadowMin, y: Outline.shadowMin)
                         Circle().fill(Color.cardFill)
-                        Circle().strokeBorder(Color.charcoal, lineWidth: Outline.thick)
+                        Circle().strokeBorder(Color.outline, lineWidth: Outline.thick)
                     }
                 }
         }
@@ -63,7 +63,7 @@ private struct LuckyBackNavigation: ViewModifier {
                     if let title {
                         Text(title)
                             .font(.luckyScreenTitle)
-                            .foregroundStyle(Color.charcoal)
+                            .foregroundStyle(Color.ink)
                     }
 
                     HStack {

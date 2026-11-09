@@ -21,14 +21,14 @@ struct WishlistSection: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Our wishlist")
                     .font(.luckyHeadline)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
 
                 Spacer()
 
                 Button(action: onSeeAll) {
                     Text("see all →")
                         .font(.luckyLabel)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                 }
                 .buttonStyle(.plain)
             }
@@ -57,7 +57,7 @@ struct WishlistSection: View {
 
             Text(activity.title)
                 .font(.luckyLabel)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
                 .lineLimit(1)
 
             Spacer(minLength: 0)
@@ -77,7 +77,7 @@ struct WishlistSection: View {
             HStack(spacing: Spacing.m) {
                 Image(systemName: "star")
                     .font(.system(size: 30))
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
 
                 Text("Favorite an activity and it will show up here")
                     .font(.luckyBody)
@@ -91,7 +91,7 @@ struct WishlistSection: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
-                    .strokeBorder(Color.charcoal, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                    .strokeBorder(Color.outline, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
             )
             .padding(.trailing, Outline.shadowOffset)
         }
@@ -126,7 +126,7 @@ struct DashboardShortcuts: View {
 
                 Text(title)
                     .font(.luckyLabel)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
 
                 Spacer(minLength: 0)

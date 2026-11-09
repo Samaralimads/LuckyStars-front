@@ -90,7 +90,7 @@ struct InputField: View {
                         HStack {
                             if let date {
                                 Text(date.formatted(date: .long, time: .omitted))
-                                    .foregroundStyle(Color.charcoal)
+                                    .foregroundStyle(Color.ink)
                             } else {
                                 Text(placeholder)
                                     .foregroundStyle(Color.placeholderGrey)
@@ -179,7 +179,7 @@ struct InputField: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Must contain at least:")
                         .font(.luckySubheadline)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
 
                     PasswordRequirementRow(
                         text: "At least 1 uppercase",
@@ -249,7 +249,7 @@ extension View {
     func fieldStyle(isFocused: Bool) -> some View {
         self
             .font(.luckyBody)
-            .foregroundStyle(Color.charcoal)
+            .foregroundStyle(Color.ink)
             .frame(height: 50)
             .padding(.horizontal, 20)
             .background(Capsule().fill(Color.cardFill))

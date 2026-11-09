@@ -24,7 +24,7 @@ struct StatsCard: View {
 
                     Text("Stats")
                         .font(.luckyHeadline)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
                 }
 
                 Spacer()
@@ -108,7 +108,7 @@ private extension StatsCard {
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Planned with love by")
                         .font(.luckyBodySemibold)
-                        .foregroundStyle(Color.charcoal)
+                        .foregroundStyle(Color.ink)
 
                     PlannedByRow(name: "You", color: .luckyBlue, completed: 7, total: 12)
                     PlannedByRow(name: "Your partner", color: .avatarPink, completed: 5, total: 12)
@@ -120,11 +120,11 @@ private extension StatsCard {
             VStack(spacing: Spacing.s) {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
 
                 Text("Connect with your partner to unlock your stats")
                     .font(.luckyBodyStrong)
-                    .foregroundStyle(Color.charcoal)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center)
 
                 NavigationLink("Invite my partner") {
@@ -155,7 +155,7 @@ private extension StatsCard {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("Planned with love by")
                 .font(.luckyBodySemibold)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
 
             PlannedByRow(
                 name: viewModel.myName,
@@ -185,7 +185,7 @@ struct DatesCompletedRow: View {
 
             Text("Dates completed")
                 .font(.luckyHeadline)
-                .foregroundStyle(Color.charcoal)
+                .foregroundStyle(Color.ink)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Spacing.s)
@@ -218,12 +218,12 @@ struct PlannedByRow: View {
 
             Text("\(name) \(percent)%")
                 .font(.luckySubheadlineStrong)
-                .foregroundStyle(Color.cardFill)
+                .foregroundStyle(Color.onAccent)
                 .padding(.leading, 12)
         }
         .frame(height: 26)
         .clipShape(Capsule())
-        .overlay(Capsule().strokeBorder(Color.charcoal, lineWidth: Outline.thick))
+        .overlay(Capsule().strokeBorder(Color.outline, lineWidth: Outline.thick))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(name), \(percent) percent of dates planned")
     }

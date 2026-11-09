@@ -16,7 +16,7 @@ struct DatePill: View {
     var body: some View {
         Label(text, systemImage: icon)
             .font(.luckySubheadlineStrong)
-            .foregroundStyle(Color.charcoal)
+            .foregroundStyle(Color.ink)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(Color.luckyBlueTint, in: Capsule())
