@@ -59,7 +59,8 @@ class ProfileViewModel {
     func unpair() async -> String? {
         do {
             try await CoupleService.unpair()
-            couple = nil
+            // Each person now has a couple of their own (just themselves in it).
+            couple = try? await ProfileService.fetchCouple()
             partnerImage = nil
             PartnerImageStore.clear()
             return nil

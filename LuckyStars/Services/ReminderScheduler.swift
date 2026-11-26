@@ -32,7 +32,7 @@ enum ReminderScheduler {
 
     @discardableResult
     static func requestPermission() async -> Bool {
-        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
     }
 
     static func cancelAll() {
@@ -86,23 +86,6 @@ enum ReminderScheduler {
             try? await center.add(UNNotificationRequest(identifier: reminder.id, content: content, trigger: trigger))
         }
     }
-
-    #if DEBUG
-    /// For testing only (not in the App Store build): a reminder in 5 seconds.
-    /// Leave the app (Home screen) right after tapping, because iOS doesn't show banners while the app is open.
-    static func sendTest() async {
-        await requestPermission()
-        guard await authorizationStatus() == .authorized else { return }
-        let content = UNMutableNotificationContent()
-        content.title = "Your date is tomorrow"
-        content.body = "Pottery Workshop at 18:30"
-        content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
-        try? await UNUserNotificationCenter.current().add(
-            UNNotificationRequest(identifier: "luckystars.test", content: content, trigger: trigger)
-        )
-    }
-    #endif
 
     // MARK: - What to remind about
     private static func buildReminders(

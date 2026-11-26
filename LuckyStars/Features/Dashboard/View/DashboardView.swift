@@ -11,6 +11,7 @@ struct DashboardView: View {
     @State private var viewModel = DashboardViewModel()
     @Environment(\.switchTab) private var switchTab
     @Environment(AppState.self) private var appState
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("inviteBannerDismissed") private var showInviteBannerDismissed = false
     @State private var proposalToReschedule: PlannedActivity? = nil
     @State private var proposalToDecline: PlannedActivity? = nil
@@ -98,6 +99,12 @@ struct DashboardView: View {
         .task(id: appState.coupleVersion) { await viewModel.load() }
         .navigationDestination(isPresented: $showNotifications) {
             NotificationsFeedView()
+        }
+        // Coming back to the app (opening it, or tapping a notification): show what happened meanwhile.
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if oldPhase != .active && newPhase == .active {
+                Task { await viewModel.load() }
+            }
         }
         // Coming back from the list: what was new is now seen, so the dot goes away.
         .onChange(of: showNotifications) { _, isShown in

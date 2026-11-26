@@ -19,6 +19,8 @@ struct MyDatesView: View {
     @State private var history: [PlannedActivity] = []
     @State private var isLoading = false
     @State private var errorMessage: String? = nil
+    /// After the first load the lists stay on screen while refreshing (see loadAll).
+    @State private var hasLoadedOnce = false
 
     var body: some View {
         Background {
@@ -69,12 +71,16 @@ struct MyDatesView: View {
 
     // MARK: - Load
     private func loadAll() async {
-        isLoading = true
+        // Only the first load replaces the lists with a spinner. Swapping what is on screen while the user
+        // pulls to refresh makes iOS cancel the request that is running, which looked like a failed load.
+        if !hasLoadedOnce { isLoading = true }
         errorMessage = nil
         let now = Date.now
 
         do { favorites = try await ActivityService.fetchFavorites() }
         catch {
+            // A cancelled request (leaving the screen, a newer refresh) is not a failure.
+            if error.isCancellation { isLoading = false; return }
             print("Favorites error: \(error)")
             errorMessage = "Could not load your favorites. Pull down to try again."
         }
@@ -88,11 +94,13 @@ struct MyDatesView: View {
                 .filter { $0.isAccepted && ($0.parsedDate ?? .distantFuture) <= now }
                 .sorted { ($0.parsedDate ?? .distantPast) > ($1.parsedDate ?? .distantPast) }
         } catch {
+            if error.isCancellation { isLoading = false; return }
             print("Planned activities error: \(error)")
             errorMessage = "Could not load your dates. Pull down to try again."
         }
 
         isLoading = false
+        hasLoadedOnce = true
     }
 
     // MARK: - Lists

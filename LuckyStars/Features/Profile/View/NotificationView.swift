@@ -61,14 +61,6 @@ struct NotificationView: View {
                             isOn: $specialDates
                         )
                     }
-
-                    #if DEBUG
-                    Button("Send a test reminder (test builds only)") {
-                        Task { await ReminderScheduler.sendTest() }
-                    }
-                    .buttonStyle(.luckySecondary)
-                    .padding(.trailing, Outline.shadowOffset)
-                    #endif
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 90)

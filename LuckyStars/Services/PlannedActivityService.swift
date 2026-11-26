@@ -41,7 +41,13 @@ struct PlannedActivityService {
 
     // MARK: - Get couple activities
     static func getCoupleActivities() async throws -> [PlannedActivity] {
-        return try await APIClient.shared.request("/planned-activities/couple")
+        do {
+            return try await APIClient.shared.request("/planned-activities/couple")
+        } catch let error as APIError {
+            // An account without a couple has no dates: that is not a failure to show to the user.
+            if case .serverError(404, _) = error { return [] }
+            throw error
+        }
     }
 
     // MARK: - Accept

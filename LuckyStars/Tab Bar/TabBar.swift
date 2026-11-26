@@ -44,6 +44,7 @@ extension EnvironmentValues {
 struct TabBar: View {
 
     @State private var selectedTab: AppTab = .dashboard
+    @Environment(AppState.self) private var appState
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -68,10 +69,25 @@ struct TabBar: View {
             }
         }
         .environment(\.switchTab, { selectedTab = $0 })
+        // Push notifications: ask permission the first time and register this phone (every launch: the address can change).
+        .task {
+            await PushRegistration.start(askIfNeeded: true)
+            openRequestedTab()
+        }
+        // A tapped notification opens its screen.
+        .onChange(of: appState.requestedTab) { _, _ in openRequestedTab() }
         // The system bar is hidden inside each tab; the Lucky Stars pill below replaces it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LuckyTabBar(selection: $selectedTab)
         }
+    }
+}
+
+private extension TabBar {
+    func openRequestedTab() {
+        guard let tab = appState.requestedTab else { return }
+        selectedTab = tab
+        appState.requestedTab = nil
     }
 }
 

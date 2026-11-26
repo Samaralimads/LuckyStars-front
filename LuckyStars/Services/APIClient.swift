@@ -106,9 +106,10 @@ final class APIClient {
         method: String = "DELETE",
         queryItems: [URLQueryItem] = [],
         body: Encodable? = nil,
-        requiresAuth: Bool = true
+        requiresAuth: Bool = true,
+        bearerToken: String? = nil
     ) async throws {
-        let request = try makeRequest(path, method: method, queryItems: queryItems, body: body, requiresAuth: requiresAuth)
+        let request = try makeRequest(path, method: method, queryItems: queryItems, body: body, requiresAuth: requiresAuth, bearerToken: bearerToken)
         _ = try await perform(request, requiresAuth: requiresAuth)
     }
 
@@ -118,7 +119,8 @@ final class APIClient {
         method: String,
         queryItems: [URLQueryItem],
         body: Encodable?,
-        requiresAuth: Bool
+        requiresAuth: Bool,
+        bearerToken: String? = nil
     ) throws -> URLRequest {
         guard var components = URLComponents(string: baseURL + path) else {
             throw APIError.invalidURL
@@ -134,7 +136,10 @@ final class APIClient {
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        if requiresAuth {
+        if let bearerToken {
+            // An explicit token (used while logging out, when the stored one is already gone).
+            request.setValue("Bearer \(bearerToken)", forHTTPHeaderField: "Authorization")
+        } else if requiresAuth {
             guard let token = JWTService.getToken() else {
                 // The token is gone (e.g. removed from the Keychain): same as an expired session.
                 NotificationCenter.default.post(name: .sessionExpired, object: nil)

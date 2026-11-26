@@ -87,6 +87,9 @@ class DashboardViewModel {
                 sentProposals = all
                     .filter { $0.isPending && $0.plannedByUserId == userId }
                     .sorted { ($0.parsedDate ?? .distantPast) < ($1.parsedDate ?? .distantPast) }
+
+                // The red number on the app icon: proposals waiting for your answer.
+                PushRegistration.setBadge(pendingProposals.count)
             } else {
                 pendingProposals = []
                 sentProposals = []

@@ -51,6 +51,7 @@ class NotificationsFeedViewModel {
         }
 
         let previouslyOpened = NotificationPreferences.feedLastOpened
+        let cleared = NotificationPreferences.clearedFeedItems
         items = Self.buildItems(
             userId: meResult?.id,
             partnerName: coupleResult?.partner?.firstName ?? "Your partner",
@@ -58,10 +59,23 @@ class NotificationsFeedViewModel {
             importantDates: datesResult ?? [],
             anniversary: coupleResult.flatMap { APIDate.day(from: $0.relationshipStartDate) },
             previouslyOpened: previouslyOpened
-        )
+        ).filter { !cleared.contains($0.id) }
 
         // From now on, what is in the list counts as seen.
         NotificationPreferences.feedLastOpened = .now
+    }
+
+    // MARK: - Clearing
+    /// Takes one row out of the list. Only the row goes: a proposal still waits on the dashboard.
+    func clear(_ item: FeedItem) {
+        NotificationPreferences.clearedFeedItems.insert(item.id)
+        items.removeAll { $0.id == item.id }
+    }
+
+    /// Takes everything that is showing out of the list.
+    func clearAll() {
+        NotificationPreferences.clearedFeedItems.formUnion(items.map(\.id))
+        items = []
     }
 
     // MARK: - Is there anything new?
@@ -75,7 +89,7 @@ class NotificationsFeedViewModel {
             importantDates: [],
             anniversary: nil,
             previouslyOpened: NotificationPreferences.feedLastOpened
-        ).contains { $0.isNew }
+        ).contains { $0.isNew && !NotificationPreferences.clearedFeedItems.contains($0.id) }
     }
 
     // MARK: - Items
@@ -168,7 +182,8 @@ class NotificationsFeedViewModel {
                 else { return }
 
                 result.append(FeedItem(
-                    id: id,
+                    // With the year: clearing "Your anniversary" hides this year's row, and it returns next year.
+                    id: "\(id)-\(calendar.component(.year, from: occurrence))",
                     icon: "heart.fill",
                     title: title,
                     subtitle: [ReminderScheduler.daysText(days), extra].compactMap { $0 }.joined(separator: " · "),

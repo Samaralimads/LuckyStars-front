@@ -32,21 +32,55 @@ struct NotificationsFeedView: View {
             } else if viewModel.items.isEmpty {
                 emptyState
             } else {
-                ScrollView {
-                    LuckyGroup {
-                        ForEach(viewModel.items) { item in
-                            Button {
-                                dismiss()
-                                switchTab(item.target)
-                            } label: {
-                                FeedRow(item: item)
+                // A List, so every notification can be swiped away. Each one is its own card.
+                List {
+                    HStack {
+                        Spacer()
+                        // Same look as the cards: cream fill, outline and hard shadow.
+                        Button {
+                            withAnimation { viewModel.clearAll() }
+                        } label: {
+                            Text("Clear all")
+                                .font(.luckyLabel)
+                                .foregroundStyle(Color.ink)
+                                .padding(.horizontal, 20)
+                                .frame(height: 40)
+                                .luckyOutline(Capsule())
+                                .padding(.trailing, Outline.shadowOffset)
+                                .padding(.bottom, Outline.shadowOffset)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 4, trailing: 20))
+
+                    ForEach(viewModel.items) { item in
+                        Button {
+                            dismiss()
+                            switchTab(item.target)
+                        } label: {
+                            FeedRow(item: item)
+                                .luckyCard(radius: Radius.tile)
+                                .padding(.trailing, Outline.shadowOffset)
+                        }
+                        .buttonStyle(.plain)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        // Room around the card for its shadow.
+                        .listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 8, trailing: 20))
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button("Clear") {
+                                withAnimation { viewModel.clear(item) }
                             }
+                            .tint(Color.luckyBlue)
                         }
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 90)
-                    .padding(.bottom, 24)
                 }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
+                .contentMargins(.top, 90, for: .scrollContent)
+                .contentMargins(.bottom, 24, for: .scrollContent)
                 .scrollIndicators(.hidden)
                 .refreshable { await viewModel.load() }
             }

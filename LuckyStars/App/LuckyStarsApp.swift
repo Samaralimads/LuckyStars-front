@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct LuckyStarsApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var appState = AppState()
     @AppStorage(AppearanceMode.storageKey) private var appearance = AppearanceMode.system
 
@@ -34,6 +35,7 @@ struct LuckyStarsApp: App {
             }
             // nil follows the phone; Light / Dark come from the Appearance row in Settings.
             .preferredColorScheme(appearance.colorScheme)
+            .onAppear { appDelegate.appState = appState }
         }
     }
 }

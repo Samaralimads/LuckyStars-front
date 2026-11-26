@@ -12,6 +12,7 @@ enum NotificationPreferences {
     private static let upcomingKey = "notifications.upcomingActivities"
     private static let specialKey = "notifications.specialDates"
     private static let feedOpenedKey = "notifications.feedLastOpened"
+    private static let clearedKey = "notifications.clearedFeedItems"
 
     /// Show the partner's proposals and replies in the notifications list.
     static var partnerResponse: Bool {
@@ -37,13 +38,19 @@ enum NotificationPreferences {
         set { UserDefaults.standard.set(newValue, forKey: feedOpenedKey) }
     }
 
+    /// Rows of the notifications list the user cleared. Phone only: nothing is sent to the server.
+    static var clearedFeedItems: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: clearedKey) ?? []) }
+        set { UserDefaults.standard.set(Array(newValue), forKey: clearedKey) }
+    }
+
     /// Everything on by default.
     private static func value(_ key: String) -> Bool {
         UserDefaults.standard.object(forKey: key) as? Bool ?? true
     }
 
     static func clear() {
-        [partnerKey, upcomingKey, specialKey, feedOpenedKey].forEach {
+        [partnerKey, upcomingKey, specialKey, feedOpenedKey, clearedKey].forEach {
             UserDefaults.standard.removeObject(forKey: $0)
         }
     }

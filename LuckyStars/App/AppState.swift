@@ -15,6 +15,9 @@ class AppState {
     /// Goes up every time the user pairs or unpairs, so screens showing couple data can reload.
     var coupleVersion = 0
 
+    /// Set when a notification is tapped; the tab bar opens it and clears it.
+    var requestedTab: AppTab? = nil
+
     @ObservationIgnored private var sessionObserver: NSObjectProtocol?
 
     init() {
@@ -41,12 +44,14 @@ class AppState {
     func login() {
         isAuthenticated = true
         isOnboarding = false
+        Task { await PushRegistration.sync() }
     }
 
     func register() {
         isAuthenticated = true
         isOnboarding = true
         UserDefaults.standard.set(true, forKey: "isOnboarding")
+        Task { await PushRegistration.sync() }
     }
 
     func coupleChanged() {
@@ -59,6 +64,9 @@ class AppState {
     }
 
     func logout() {
+        // First, while the login token still exists: this phone stops getting this account's notifications.
+        PushRegistration.stop(bearerToken: JWTService.getToken())
+        PushRegistration.setBadge(0)
         AuthService.logout()
         ProfileImageStore.clear()
         PartnerImageStore.clear()
